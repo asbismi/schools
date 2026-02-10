@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Records</title>
+</head>
+<body>
+
+<h1>Student Record Management</h1>
+
+<h3>Add Student</h3>
+<form method="POST" action="{% url 'add_student' %}">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br><br>
+    Class: <input type="text" name="student_class"><br><br>
+    Age: <input type="number" name="age"><br><br>
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+<h3>Search Student</h3>
+<form method="GET">
+    <input type="text" name="search" placeholder="Search by name">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<h3>Student List</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Age</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.class }}</td>
+        <td>{{ student.age }}</td>
+        <td>
+            <a href="{% url 'edit_student' student.id %}">Edit</a> |
+            <a href="{% url 'delete_student' student.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
